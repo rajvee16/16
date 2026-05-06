@@ -1,0 +1,30 @@
+Terminal 1: The Server
+
+import socket
+
+s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+s.bind(("127.0.0.1", 12345))
+
+print("UDP Server is waiting...")
+data, addr = s.recvfrom(1024)
+
+print("Client said:", data.decode())
+s.sendto("Hello from UDP server".encode(), addr)
+
+s.close()
+
+
+
+Terminal 2: The Client
+
+import socket
+
+s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+
+msg = "Hello from client"
+s.sendto(msg.encode(), ("127.0.0.1", 12345))
+
+data, addr = s.recvfrom(1024)
+print("Server replied:", data.decode())
+
+s.close()
