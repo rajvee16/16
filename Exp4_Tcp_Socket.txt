@@ -1,0 +1,32 @@
+
+Terminal 1: The Server
+
+import socket
+
+s = socket.socket()
+s.bind(("127.0.0.1", 12345))
+s.listen(1)
+
+print("Server is waiting for a connection...")
+conn, addr = s.accept()
+
+msg = "Hello from TCP server"
+conn.send(msg.encode())
+
+conn.close()
+s.close()
+
+
+
+
+Terminal 2: The Client
+
+import socket
+
+s = socket.socket()
+s.connect(("127.0.0.1", 12345))
+
+data = s.recv(1024)
+print("Received from server:", data.decode())
+
+s.close()
