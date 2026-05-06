@@ -1,0 +1,38 @@
+import sys
+
+def dijkstra(graph, V, src):
+    # Initialize distances and visited nodes
+    dist = [sys.maxsize] * V
+    dist[src] = 0
+    visited = [False] * V
+    
+    for _ in range(V):
+        # Pick the minimum distance node
+        u = -1
+        min_val = sys.maxsize
+        for i in range(V):
+            if not visited[i] and dist[i] < min_val:
+                min_val = dist[i]
+                u = i
+        
+        visited[u] = True
+        
+        # Update distances of adjacent nodes
+        for v in range(V):
+            if graph[u][v] > 0 and not visited[v]:
+                if dist[u] + graph[u][v] < dist[v]:
+                    dist[v] = dist[u] + graph[u][v]
+                    
+    print("Shortest distances from source:")
+    for i in range(V):
+        print(f"Node {i} -> Distance: {dist[i]}")
+
+# Adjacency Matrix representation
+graph = [
+    [0, 4, 0, 0],
+    [4, 0, 1, 2],
+    [0, 1, 0, 3],
+    [0, 2, 3, 0]
+]
+
+dijkstra(graph, 4, 0)
