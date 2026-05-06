@@ -1,0 +1,31 @@
+def bellman_ford(graph, V, source):
+    # Step 1: Initialize distances from source to all other vertices as infinity
+    dist = [float("inf")] * V
+    dist[source] = 0
+
+    # Step 2: Relax all edges |V| - 1 times
+    for _ in range(V - 1):
+        for u, v, w in graph:
+            if dist[u] != float("inf") and dist[u] + w < dist[v]:
+                dist[v] = dist[u] + w
+
+    # Step 3: Check for negative-weight cycles
+    for u, v, w in graph:
+        if dist[u] != float("inf") and dist[u] + w < dist[v]:
+            print("Graph contains a negative weight cycle")
+            return
+
+    # Print the results
+    print("Vertex Distance from Source")
+    for i in range(V):
+        print(f"{i} \t\t {dist[i]}")
+
+# (u, v, w) represents edge from u to v with weight w
+graph = [
+    (0, 1, 4),
+    (0, 2, 5),
+    (1, 2, -3),
+    (2, 3, 4)
+]
+
+bellman_ford(graph, 4, 0)
